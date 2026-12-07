@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>辞めどきノート｜退職代行は「交渉できるか」で選ぶ</title>
+<meta name="description" content="退職代行は料金より「会社と交渉できるか」で選ぶべき。運営元の違いと、状況別の選び方を転職活動中の会社員がまとめました。">
+<style>
+  :root{
+    --paper:#ffffff;
+    --paper-2:#eef6f1;
+    --ink:#1c2e25;
+    --ink-soft:#4b5a52;
+    --line:#d6e4db;
+    --accent:#1f7a4d;
+    --accent-soft:#dcefe3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:16px}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",YuGothic,"Meiryo",sans-serif;
+    line-height:1.9;
+    letter-spacing:.02em;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+  .serif{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif}
+
+  .pr{background:var(--ink);color:#e9e4da;font-size:.78rem;text-align:center;padding:6px 12px;letter-spacing:.04em}
+  header.site{border-bottom:1px solid var(--line)}
+  header.site .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+  .logo{font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+  .logo span{color:var(--accent)}
+  header nav a{font-size:.85rem;color:var(--ink-soft);text-decoration:none;margin-left:16px}
+
+  .hero{padding:56px 0 40px}
+  .hero .kicker{font-size:.85rem;color:var(--accent);font-weight:700;margin-bottom:14px}
+  .hero h1{font-size:clamp(1.7rem,5.2vw,2.5rem);line-height:1.45;font-weight:700;margin-bottom:22px}
+  .hero p{color:var(--ink-soft);max-width:36em}
+  .author{display:flex;gap:14px;align-items:flex-start;margin-top:28px;padding-top:22px;border-top:1px dashed var(--line);font-size:.9rem}
+  .author .mark{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:700}
+  .author b{display:block}
+
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:1.4rem;line-height:1.5;margin-bottom:18px}
+  h2 small{display:block;font-size:.78rem;color:var(--accent);letter-spacing:.12em;font-weight:700;margin-bottom:4px}
+  h3{font-size:1.08rem;margin:26px 0 8px}
+  p+p{margin-top:1em}
+  .muted{color:var(--ink-soft);font-size:.92rem}
+
+  /* Signature: 売却の進み具合ノート */
+  .ledger{margin-top:24px;border-left:2px solid var(--ink);padding-left:0;list-style:none}
+  .ledger li{position:relative;padding:4px 0 22px 30px}
+  .ledger li::before{content:"";position:absolute;left:-7px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+  .ledger li.done::before{background:var(--ink)}
+  .ledger li.now::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+  .ledger .step{font-weight:700}
+  .ledger .tag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;margin-left:8px;border-radius:3px;vertical-align:2px}
+  .ledger .done .tag{background:var(--paper-2);color:var(--ink-soft)}
+  .ledger .now .tag{background:var(--accent);color:#fff}
+  .ledger p{font-size:.92rem;color:var(--ink-soft);margin-top:2px}
+
+  table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:14px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  th{background:var(--paper-2);font-weight:700;white-space:nowrap}
+
+  .svc{padding:22px 0;border-bottom:1px dashed var(--line)}
+  .svc:last-of-type{border-bottom:none}
+  .svc .for{font-size:.82rem;font-weight:700;color:var(--accent)}
+  .svc h3{margin-top:4px}
+  .svc dl{display:grid;grid-template-columns:7em 1fr;gap:4px 12px;font-size:.9rem;margin-top:8px}
+  .svc dt{color:var(--ink-soft)}
+  .svc .btn{display:inline-block;margin-top:14px;padding:10px 20px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem}
+  .svc .btn:hover{background:var(--ink);color:var(--paper)}
+
+  .check{list-style:none;margin-top:10px}
+  .check li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed var(--line)}
+  .check li::before{content:"";position:absolute;left:2px;top:15px;width:14px;height:14px;border:1.5px solid var(--ink)}
+
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  summary{cursor:pointer;font-weight:700;list-style:none}
+  summary::before{content:"Q. ";color:var(--accent)}
+  details p{margin-top:8px;font-size:.93rem;color:var(--ink-soft)}
+
+  footer{background:var(--ink);color:#d9d3c7;padding:40px 0 30px;font-size:.85rem;margin-top:20px}
+  footer h2{color:#fff;font-size:1rem;margin-bottom:8px}
+  footer section{border-top:1px solid #33493d;padding:22px 0}
+  footer section:first-child{border-top:none;padding-top:0}
+  footer a{color:#9fdcb8}
+  footer .copy{margin-top:20px;color:#8fa597;font-size:.78rem}
+
+  @media (max-width:520px){
+    header nav{display:none}
+    .svc dl{grid-template-columns:1fr}
+    .svc dt{margin-top:6px}
+    th{white-space:normal}
+  }
+</style>
+</head>
+<body>
+
+<div class="pr">本サイトはアフィリエイト広告（PR）を含みます。掲載サービスの紹介により運営者が報酬を受け取る場合があります。</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#">辞めどき<span>ノート</span></a>
+    <nav><a href="#type">運営元の違い</a><a href="#choose">選び方</a><a href="#about">運営者</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <p class="kicker">転職活動中の会社員が書く、辞め方の判断メモ</p>
+    <h1 class="serif">退職代行は、<br>安さより「交渉できるか」で選ぶ。</h1>
+    <p>このサイトの結論は一つです。<strong>退職代行は、料金の安さではなく「会社と交渉する必要があるか」で選ぶべきです。</strong>有給の消化や未払いの残業代まで片づけたいのに、交渉できない業者を選ぶと、辞めたあとに自分で会社とやり取りすることになります。</p>
+    <p>辞めると決めた日に迷わないよう、選び方を先に整理しておきます。</p>
+    <div class="author">
+      <div class="mark">筆</div>
+      <div>
+        <b>運営者：会社員（転職活動中）</b>
+        メーカーからコンサルへの転職を進めています。辞め方に悩む同僚の相談に乗ることも多く、退職の段取りを当事者の目線でまとめています。弁護士ではないため、法的な判断は専門家にご相談ください。
+      </div>
+    </div>
+  </div>
+
+  <section id="type">
+    <h2><small>TYPE</small>運営元は3種類。できることがまるで違う</h2>
+    <p>退職代行は、誰が運営しているかで「会社と交渉できるか」が決まります。料金表を見る前に、ここを確認すべきです。</p>
+    <table>
+      <tr><th>運営元</th><th>できること</th><th>向いている人</th></tr>
+      <tr><td>民間企業</td><td>退職の意思を伝える。会社との交渉はできない</td><td>有給も残業代も揉めていない</td></tr>
+      <tr><td>労働組合</td><td>団体交渉として、有給の消化や退職日の調整を交渉できる</td><td>有給を使い切ってから辞めたい</td></tr>
+      <tr><td>弁護士</td><td>交渉に加え、未払い賃金の請求や訴訟まで対応できる</td><td>すでに会社とトラブルがある</td></tr>
+    </table>
+    <p class="muted" style="margin-top:12px">迷ったら、労働組合が関わるサービスを選ぶのが無難だと考えます。民間企業より少し高くても、有給の交渉までできるからです。弁護士は費用が上がるので、トラブルがある人に絞ってよいと思います。</p>
+  </section>
+
+  <section id="flow">
+    <h2><small>FLOW</small>申し込んでから辞めるまで</h2>
+    <p>流れ自体はシンプルです。いちばん大事なのは、申し込む前に「会社に置いてある私物」と「返す物」を整理しておくことです。</p>
+    <ol class="ledger">
+      <li class="done"><span class="step">1. 相談・申し込み</span><span class="tag">最初</span>
+        <p>LINEやフォームで相談し、料金を支払います。この段階で、有給の残り日数と希望の退職日を伝えておくべきです。</p></li>
+      <li class="now"><span class="step">2. 業者が会社へ連絡</span><span class="tag">ここが山場</span>
+        <p>業者が退職の意思を会社に伝えます。この日から出社しなくて済むケースが多く、気持ちの面ではここで一番楽になります。</p></li>
+      <li><span class="step">3. 書類と貸与物のやり取り</span>
+        <p>退職届や保険証、社員証などは郵送でやり取りします。会社に行かずに済ませるためにも、返す物は先にまとめておきましょう。</p></li>
+      <li><span class="step">4. 退職完了</span>
+        <p>離職票や源泉徴収票が届いたら完了です。次の仕事を探すなら、ここで受け取る書類が必要になります。</p></li>
+    </ol>
+  </section>
+
+  <section id="choose">
+    <h2><small>CHOOSE</small>状況別・退職代行の候補</h2>
+    <p>ここでも基準は「交渉が必要か」です。料金と運営元を並べて、状況ごとに候補を挙げます。料金は調べた時点のもので、変わることがあります。申し込む前に各社の公式サイトで確認してください。</p>
+
+    <div class="svc">
+      <p class="for">有給を使ってから、穏便に辞めたい人</p>
+      <h3>退職代行Jobs</h3>
+      <dl>
+        <dt>運営</dt><dd>株式会社アレス（大阪市）。労働組合と連携</dd>
+        <dt>料金</dt><dd>27,000円。労働組合に同時加入するプランは29,000円</dd>
+        <dt>特徴</dt><dd>24時間対応、全国対応。弁護士が業務を監修</dd>
+        <dt>わたしの見方</dt><dd>有給の交渉が必要になりそうなら、最初から組合加入プランを選ぶべき。あとから加入すると、かえって高くつく</dd>
+      </dl>
+    </div>
+
+    <div class="svc">
+      <p class="for">費用を抑えつつ、交渉もできる先がいい人</p>
+      <h3>退職代行ガーディアン</h3>
+      <dl>
+        <dt>運営</dt><dd>東京労働経済組合（労働組合）</dd>
+        <dt>料金</dt><dd>19,800円</dd>
+        <dt>特徴</dt><dd>労働組合が運営。24時間受付</dd>
+        <dt>わたしの見方</dt><dd>組合運営で2万円を切るのは選びやすい。支払いはクレジットカードか銀行振込なので、後払いが必要なら別の先を探すべき</dd>
+      </dl>
+      <a class="btn" href="https://taisyokudaiko.jp/" target="_blank" rel="noopener">公式サイトを見る</a>
+    </div>
+
+    <div class="svc">
+      <p class="for">未払いの残業代やパワハラなど、すでに揉めている人</p>
+      <h3>弁護士が運営する退職代行</h3>
+      <dl>
+        <dt>運営</dt><dd>弁護士・弁護士法人</dd>
+        <dt>特徴</dt><dd>未払い賃金の請求や損害賠償への対応まで任せられる</dd>
+        <dt>わたしの見方</dt><dd>お金を取り返したいなら、民間や組合ではなく最初から弁護士に頼むべき。費用は上がるが、二度手間を防げる</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="before">
+    <h2><small>CHECK</small>申し込む前に、これだけは確認する</h2>
+    <ul class="check">
+      <li>有給休暇の残り日数（給与明細や勤怠システムで確認）</li>
+      <li>就業規則にある退職の申し出期限</li>
+      <li>会社に置いてある私物</li>
+      <li>返却が必要な物（保険証、社員証、PC、制服など）</li>
+      <li>次の仕事が決まっているか。決まっていなければ、失業給付の手続きも考えておく</li>
+    </ul>
+    <p class="muted" style="margin-top:12px">特に有給の残り日数は、業者選びそのものを左右します。日数が多いなら、交渉できる先を選ぶ理由になります。</p>
+  </section>
+
+  <section id="faq">
+    <h2><small>FAQ</small>退職代行でよく出る疑問</h2>
+    <details><summary>本当に明日から行かなくていいのですか？</summary>
+      <p>多くの場合、業者が連絡した日から出社しなくて済みます。ただ、法律上は退職の申し出から2週間で雇用が終わるのが原則です。その間は有給や欠勤で調整するのが一般的なので、有給の残りを把握しておくべきです。</p></details>
+    <details><summary>会社から本人に連絡が来ませんか？</summary>
+      <p>来る可能性はあります。業者を通じて「本人への連絡は控えてほしい」と伝えてもらうことはできますが、会社がそれに従う義務まではありません。気になるなら、申し込み時に業者へ相談しておきましょう。</p></details>
+    <details><summary>辞めたあと、次の仕事はどうすればいいですか？</summary>
+      <p>心身が限界なら、まず休むのが先だと考えます。そのうえで次を探すなら、転職エージェントに今の状況を正直に話すのが近道です。退職代行を使ったことが、それだけで不利になることはまずありません。</p></details>
+  </section>
+
+</main>
+
+<footer id="about">
+  <div class="wrap">
+    <section>
+      <h2>運営者情報</h2>
+      <p>サイト名：辞めどきノート<br>
+      運営者：辞めどきノート編集部（会社員・転職活動中）<br>
+      お問い合わせ：X <a href="https://x.com/Nextbook121145" target="_blank" rel="noopener">@Nextbook121145</a> のDMまで</p>
+      <p>本サイトの内容は運営者の経験と、各社の公式情報をもとにしています。運営者は弁護士ではありません。会社とのトラブルや法的な判断が必要な場合は、弁護士や労働基準監督署などの専門機関にご相談ください。</p>
+    </section>
+    <section>
+      <h2>広告について</h2>
+      <p>本サイトはアフィリエイトプログラムを利用しており、掲載サービスへの申し込みにより運営者が報酬を受け取る場合があります。掲載内容は広告主の指示によるものではなく、運営者が調べた情報にもとづいています。料金やサービス内容は変わることがあるため、最新情報は各社の公式サイトでご確認ください。</p>
+    </section>
+    <section>
+      <h2>プライバシーポリシー</h2>
+      <p>本サイトでは、アクセス解析のためにCookieを使用する場合があります。取得する情報に個人を特定するものは含まれません。お問い合わせでいただいた個人情報は、返信の目的以外には使用しません。</p>
+    </section>
+    <p class="copy">© 辞めどきノート</p>
+  </div>
+</footer>
+
+</body>
+</html>
