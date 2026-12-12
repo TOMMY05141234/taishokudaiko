@@ -26,9 +26,27 @@
     var link = event.target.closest && event.target.closest('a[href*="' + AFFILIATE_HOST + '"]');
     if (!link) return;
     var position = link.getAttribute('data-cta') || 'unknown';
+    var secs = Math.round((Date.now() - startedAt) / 1000);
     gtagSafe('event', 'conversion', { send_to: CONVERSION_ID, transaction_id: '' });
-    gtagSafe('event', 'affiliate_click', { cta_position: position, fv_variant: variant, link_url: link.href, advertiser: 'taishoku_jobs' });
+    gtagSafe('event', 'affiliate_click', {
+      cta_position: position, fv_variant: variant, link_url: link.href, advertiser: 'taishoku_jobs',
+      seconds_on_page: secs, max_scroll: maxScroll, template_copied: copied ? 'yes' : 'no'
+    });
+    // Clarity：CVしたセッションだけを絞り込めるようにする
+    if (window.clarity) {
+      window.clarity('event', 'affiliate_click');
+      window.clarity('set', 'cta_position', position);
+      window.clarity('set', 'click_timing', secs < 10 ? 'under10s' : secs < 30 ? '10-30s' : secs < 90 ? '30-90s' : 'over90s');
+    }
   }, true);
+
+  // テンプレート文面のコピー（LP側から呼ぶ）
+  var copied = false, startedAt = Date.now(), maxScroll = 0;
+  window.jobsTemplateCopied = function (variantKey) {
+    copied = true;
+    gtagSafe('event', 'template_copy', { template: variantKey, fv_variant: variant });
+    if (window.clarity) { window.clarity('event', 'template_copy'); window.clarity('set', 'template', variantKey); }
+  };
 
   // スクロール到達率（GA4のみ）
   var depths = [25, 50, 75, 90], fired = {}, ticking = false;
@@ -37,6 +55,7 @@
     var doc = document.documentElement, scrollable = doc.scrollHeight - window.innerHeight;
     if (scrollable <= 0) return;
     var percent = ((window.scrollY || doc.scrollTop) / scrollable) * 100;
+    if (percent > maxScroll) maxScroll = Math.min(100, Math.round(percent));
     depths.forEach(function (d) { if (!fired[d] && percent >= d) { fired[d] = true; gtagSafe('event', 'scroll_depth', { percent_scrolled: d, fv_variant: variant }); } });
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(checkDepth); } }, { passive: true });

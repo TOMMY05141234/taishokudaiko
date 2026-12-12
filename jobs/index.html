@@ -138,6 +138,46 @@ details .a{padding:0 16px 14px;font-size:15px;color:var(--ink)}
 .final .note{color:#d6efe7}
 .final .cta a.btn{background:#fff;color:var(--navy-dark);box-shadow:0 4px 0 rgba(0,0,0,.2)}
 
+/* 年末年始 */
+.season{display:flex;align-items:center;gap:10px;background:#fff8d6;border:1px solid #f0dc8a;border-radius:6px;padding:8px 12px;margin:0 0 16px;font-size:13.5px;line-height:1.5;text-decoration:none;color:var(--ink)}
+.season b{color:var(--navy-dark)}
+.season .dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--coral)}
+.season .go{margin-left:auto;font-size:12px;color:var(--navy);font-weight:700;white-space:nowrap}
+.tl{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:18px 16px;margin:16px 0}
+.tl .row{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl .row:last-child{border-bottom:none}
+.tl .when{font-weight:900;color:var(--navy);font-size:14px;line-height:1.45}
+.tl .what b{display:block;font-size:15.5px}
+.tl .what small{display:block;color:var(--sub);font-size:13px;line-height:1.65;margin-top:2px}
+.race{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.race .col{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:14px 12px}
+.race .col.win{border:2px solid var(--navy);background:var(--mint)}
+.race .h{font-weight:900;font-size:14px;margin-bottom:8px;color:var(--sub)}
+.race .win .h{color:var(--navy-dark)}
+.race ol{list-style:none}
+.race li{font-size:13px;line-height:1.5;padding:6px 0;border-top:1px dashed #c8ddd6}
+.race li b{display:block;font-size:15px;color:var(--ink)}
+.race .win li b{color:var(--navy-dark)}
+.cta .tpl-link{display:inline-block;margin-top:8px;font-size:13px;font-weight:700}
+
+/* コピペ用テンプレ */
+.tpl{background:#fff;color:var(--ink);border-radius:10px;padding:18px 16px 16px;margin:18px 0 4px}
+.tpl .ttl{font-weight:900;font-size:17px;color:var(--navy-dark);line-height:1.45}
+.tpl .sub{font-size:13px;color:var(--sub);margin:4px 0 12px}
+.tpl fieldset{border:none;margin:10px 0 0}
+.tpl legend{font-size:13px;font-weight:700;color:var(--navy-dark);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13.5px;background:#fff;line-height:1.4}
+.chips input:checked + span{border-color:var(--navy);background:var(--mint);color:var(--navy-dark);font-weight:700}
+.chips input:focus-visible + span{outline:2px solid var(--navy);outline-offset:2px}
+.tpl textarea{width:100%;min-height:250px;margin-top:14px;border:1px solid var(--line);border-radius:6px;padding:12px;font:inherit;font-size:14.5px;line-height:1.75;color:var(--ink);background:var(--paper);resize:vertical}
+.tpl .copy{display:block;width:100%;margin-top:10px;border:none;border-radius:8px;background:var(--coral);color:#fff;font:inherit;font-weight:900;font-size:17px;padding:14px;cursor:pointer;box-shadow:0 3px 0 #c9555a}
+.tpl .copy.done{background:var(--navy);box-shadow:0 3px 0 var(--navy-dark)}
+.tpl .after{display:none;font-size:13.5px;margin-top:10px;background:var(--mint);border-radius:6px;padding:10px 12px;line-height:1.65}
+.tpl .after.on{display:block}
+
 footer{padding:28px 0 90px;font-size:12px;color:var(--sub);line-height:1.8}
 footer ul{padding-left:1.2em}
 
@@ -160,6 +200,7 @@ footer ul{padding-left:1.2em}
 <!-- ===== FV（?s= で見出しを差し替え） ===== -->
 <section class="fv" style="padding-top:36px">
   <div class="wrap">
+    <a class="season" href="#yearend" data-nav="season"><span class="dot"></span><span><b>年末年始も24時間受付中。</b>年内に会社へ連絡できれば、退職日は1月上旬になります</span><span class="go">理由 ↓</span></a>
     <span class="eyebrow" data-fv="eyebrow">退職代行Jobsを検討中の方へ</span>
     <h1 data-fv="h1">辞めたいのに、<br><em>「辞めます」が言えない。</em></h1>
     <p class="lead" data-fv="lead">その一言も、その後のやりとりも、<b>退職代行Jobsが窓口になって会社に伝えます。</b>あなたが上司と話す場面はありません。</p>
@@ -173,12 +214,13 @@ footer ul{padding-left:1.2em}
         <li><span class="chk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="k">支払い</span><span class="v">後払いOK</span></li>
       </ul>
     </div>
-    <p class="note">※税込。労働組合とセットの「安心パック」は26,500円。後払いは簡単な審査あり。2026年12月10日時点の公式サイト掲載内容です。</p>
+    <p class="note">※税込。労働組合とセットの「安心パック」は26,500円。後払いは簡単な審査あり。2026年12月12日時点の公式サイト掲載内容です。</p>
 
     <div class="cta">
       <a class="btn" href="https://h.accesstrade.net/sp/cc?rk=0100q2uz00p4yb" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" data-cta="fv">退職代行Jobsに無料で相談する<span>LINE・メールで24時間受付／相談だけでもOK</span></a>
       <img class="px" src="https://h.accesstrade.net/sp/rr?rk=0100q2uz00p4yb" width="1" height="1" border="0" alt="">
       <p class="micro">公式サイトにある「限定割引クーポン」をスクショして送ると24,500円になります</p>
+      <a class="tpl-link" href="#template" data-nav="tpl">送る文面に迷ったら：コピペ用の相談文 ↓</a>
     </div>
   </div>
 </section>
@@ -228,6 +270,7 @@ footer ul{padding-left:1.2em}
 
     <div class="cta">
       <a class="btn" href="https://h.accesstrade.net/sp/cc?rk=0100q2uz00p4yb" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" data-cta="wall1">会社と話さずに辞める相談をする<span>無料・24時間受付</span></a>
+      <a class="tpl-link" href="#template" data-nav="tpl">送る文面に迷ったら：コピペ用の相談文 ↓</a>
     </div>
   </div>
 </section>
@@ -311,6 +354,58 @@ footer ul{padding-left:1.2em}
   </div>
 </section>
 
+<!-- ===== 年末年始 ===== -->
+<section id="yearend">
+  <div class="wrap">
+    <p class="kicker">年末年始のこと</p>
+    <h2>年末年始も相談できます。<br>動くなら、会社が休む前に。</h2>
+    <p>退職代行Jobsは<b>24時間365日</b>受付です（公式サイト記載）。大みそかでも正月でも、LINEで相談できます。</p>
+    <p>ただし、Jobsが動けても<mark>会社とハローワークは年末年始に止まります。</mark>官公庁は12月29日〜1月3日がお休みで、多くの会社も同じころに休業します。だから「いつ会社へ連絡できるか」で、退職日も書類が届く日も変わってきます。</p>
+
+    <h3>申し込んでから退職完了までの目安</h3>
+    <div class="tl">
+      <div class="row"><div class="when">当日</div><div class="what"><b>LINEで相談・申し込み</b><small>相談は無料。退職日や有給の希望を伝えて支払いへ（後払いも可）。</small></div></div>
+      <div class="row"><div class="when">最短30分<br>〜希望日</div><div class="what"><b>Jobsが会社へ退職を連絡</b><small>この日から出社しなくてOK。あなたは退職届を郵送するだけです。</small></div></div>
+      <div class="row"><div class="when">連絡から<br>2週間</div><div class="what"><b>退職日</b><small>正社員など期間の定めがない雇用は、申し入れから2週間で退職できます（民法627条）。その間は有給を使うのが一般的です。</small></div></div>
+      <div class="row"><div class="when">退職後<br>10日〜2週間</div><div class="what"><b>離職票などの書類が届いて完了</b><small>会社がハローワークで手続きしてから郵送されます。年末年始など連休と重なると3〜4週間かかることもあります。</small></div></div>
+      <div class="row"><div class="when">交渉が<br>必要なら</div><div class="what"><b>労働組合での交渉（目安2ヶ月）</b><small>有給を認めないなど交渉が必要な場合、組合加入は交渉期間の目安として一律2ヶ月とされています（公式サイト記載）。</small></div></div>
+    </div>
+
+    <h3>年内に連絡するか、年明けにするか</h3>
+    <div class="race">
+      <div class="col win">
+        <p class="h">年内に連絡（例：12月25日）</p>
+        <ol>
+          <li><b>1月8日ごろ退職</b>2週間の半分以上が年末年始の休み</li>
+          <li><b>1月下旬ごろ書類</b>離職票がそろう</li>
+          <li><b>1月中旬から次の仕事探し</b>退職済みの状態で集中できる</li>
+        </ol>
+      </div>
+      <div class="col">
+        <p class="h">年明けに連絡（例：1月5日）</p>
+        <ol>
+          <li><b>1月19日ごろ退職</b>休みと重ならず、有給や欠勤で埋める日が多い</li>
+          <li><b>2月上旬ごろ書類</b>失業保険の手続きもその後</li>
+          <li><b>1月下旬から次の仕事探し</b>スタートが約2週間遅れる</li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">※日付は、期間の定めのない雇用で、連絡した日の翌日から2週間とした場合の目安です。会社の休業日や就業規則、有給の残り日数によって変わります。</p>
+
+    <p style="margin-top:14px">年内に連絡すると、2週間のうち年末年始の休みが重なるので、<mark>使う有給が少なくても、年明けに一度も出社しないまま退職日を迎えやすくなります。</mark>さらに1〜2月は、4月入社を目指して転職活動を始める人が増え、企業の採用意欲も高い時期です（doda転職求人倍率レポート）。年明けから次の仕事を探すなら、年内に退職の段取りをつけておくと動きやすくなります。</p>
+
+    <div class="answer">
+      <p class="ttl">限定クーポンは、使えるうちに</p>
+      <p>24,500円になる限定割引クーポンは、公式サイトで「限定」とされていて、終了時期は公表されていません。年明けに同じ条件で使える保証はないので、<b>年内に相談してクーポンを送っておく</b>のが確実です。相談しただけなら費用はかかりません。</p>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="https://h.accesstrade.net/sp/cc?rk=0100q2uz00p4yb" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" data-cta="yearend">年内に退職の段取りを相談する<span>年末年始も24時間受付・LINEで無料相談</span></a>
+      <a class="tpl-link" href="#template" data-nav="tpl">送る文面に迷ったら：コピペ用の相談文 ↓</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== FAQ ===== -->
 <section>
   <div class="wrap">
@@ -338,11 +433,40 @@ footer ul{padding-left:1.2em}
         <li>LINEかメールでスクショを送る → 24,500円に</li>
       </ol>
     </div>
+    <div class="tpl" id="template">
+      <p class="ttl">最初に送る文面、コピペでOKです</p>
+      <p class="sub">当てはまるものを選ぶと文面が変わります。コピーしたら公式サイトのLINEに貼り付けて、クーポンのスクショと一緒に送るだけ。</p>
+      <fieldset><legend>働き方</legend><div class="chips" data-k="emp">
+        <label><input type="radio" name="emp" value="正社員" checked><span>正社員</span></label>
+        <label><input type="radio" name="emp" value="契約社員"><span>契約社員</span></label>
+        <label><input type="radio" name="emp" value="派遣社員"><span>派遣社員</span></label>
+        <label><input type="radio" name="emp" value="パート・アルバイト"><span>パート・バイト</span></label>
+      </div></fieldset>
+      <fieldset><legend>いつ辞めたいか</legend><div class="chips" data-k="when">
+        <label><input type="radio" name="when" value="asap" checked><span>明日からもう行きたくない</span></label>
+        <label><input type="radio" name="when" value="yearend"><span>年明けは出社したくない</span></label>
+        <label><input type="radio" name="when" value="consult"><span>まず相談だけ</span></label>
+      </div></fieldset>
+      <fieldset><legend>有給</legend><div class="chips" data-k="pto">
+        <label><input type="radio" name="pto" value="残っています（使いたいです）"><span>残っている</span></label>
+        <label><input type="radio" name="pto" value="残っているか分かりません" checked><span>分からない</span></label>
+        <label><input type="radio" name="pto" value="ほとんど残っていません"><span>ほぼない</span></label>
+      </div></fieldset>
+      <fieldset><legend>気になること（いくつでも）</legend><div class="chips" data-k="worry">
+        <label><input type="checkbox" name="worry" value="上司から引き止められています。"><span>引き止め</span></label>
+        <label><input type="checkbox" name="worry" value="会社から直接連絡が来ないか不安です。"><span>会社からの連絡</span></label>
+        <label><input type="checkbox" name="worry" value="支払いは後払いを希望します。"><span>後払いにしたい</span></label>
+        <label><input type="checkbox" name="worry" value="辞めたあとの転職も相談したいです。"><span>辞めた後の転職</span></label>
+      </div></fieldset>
+      <textarea id="tplText" aria-label="コピーする相談文（そのまま編集もできます）"></textarea>
+      <button type="button" class="copy" id="tplCopy">この文面をコピーする</button>
+      <p class="after" id="tplAfter"><b>コピーしました。</b>下のボタンで公式サイトを開き、LINEで友だち追加 → この文面を貼り付け → クーポン画像のスクショを送ってください。</p>
+    </div>
     <div class="cta">
       <a class="btn" href="https://h.accesstrade.net/sp/cc?rk=0100q2uz00p4yb" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" data-cta="final">公式サイトでクーポンを受け取る<span>24時間受付・LINEで無料相談</span></a>
       <p class="micro">追加費用なし／後払いOK／退職できなければ全額返金</p>
     </div>
-    <p class="note">※料金・サービス内容は2026年12月10日時点の公式サイト掲載内容です。最新の情報は公式サイトでご確認ください。クーポンは割引対象外となる場合があります。</p>
+    <p class="note">※料金・サービス内容は2026年12月12日時点の公式サイト掲載内容です。最新の情報は公式サイトでご確認ください。クーポンは割引対象外となる場合があります。</p>
   </div>
 </section>
 
@@ -354,6 +478,8 @@ footer ul{padding-left:1.2em}
       <li>エン・ジャパン「7700人に聞いた『退職代行』実態調査」2023年10月31日</li>
       <li>タレントスクエア「退職代行サービス利用者の転職実態調査」2025年4月（MONOist 2025年4月17日掲載）</li>
       <li>民法第627条（期間の定めのない雇用の解約の申入れ）</li>
+      <li>パーソルキャリア「doda転職求人倍率レポート」2025年1月・2月分</li>
+      <li>厚生労働省 各労働局資料「雇用保険被保険者資格喪失届」提出期限（被保険者でなくなった日の翌日から10日以内）</li>
     </ul>
     <p style="margin-top:12px">運営：辞めかたノート</p>
   </div>
@@ -376,11 +502,48 @@ footer ul{padding-left:1.2em}
   var v=V[s]; if(!v) return;
   ["eyebrow","h1","lead"].forEach(function(k){var el=document.querySelector('[data-fv="'+k+'"]'); if(el) el.innerHTML=v[k];});
 })();
+/* コピペ用テンプレ */
+(function(){
+  var box=document.getElementById("template"); if(!box) return;
+  var ta=document.getElementById("tplText"), btn=document.getElementById("tplCopy"), after=document.getElementById("tplAfter");
+  var edited=false;
+  var WHEN={
+    asap:"できれば明日から出社せずに、すぐ退職したいです。",
+    yearend:"年明けは出社せずに退職したいので、年内に会社へ連絡してもらえるか知りたいです。",
+    consult:"まだ迷っているので、まずは相談だけさせてください。"
+  };
+  function val(n){var el=box.querySelector('input[name="'+n+'"]:checked');return el?el.value:"";}
+  function build(){
+    var worries=[].map.call(box.querySelectorAll('input[name="worry"]:checked'),function(e){return e.value;});
+    var t="はじめまして。退職代行の相談をしたいです。\n"+
+      "限定割引クーポン（24,500円）を使いたいので、クーポン画像のスクショも送ります。\n\n"+
+      "・働き方："+val("emp")+"\n"+
+      "・希望："+WHEN[val("when")]+"\n"+
+      "・有給："+val("pto")+"\n"+
+      (worries.length?"・気になること："+worries.join("")+"\n":"")+
+      "\n会社の人と直接話さずに辞められるか、この後の流れと料金を教えてください。\nよろしくお願いします。";
+    return t;
+  }
+  function render(){ if(!edited) ta.value=build(); }
+  box.addEventListener("change",function(){edited=false;render();btn.classList.remove("done");btn.textContent="この文面をコピーする";});
+  ta.addEventListener("input",function(){edited=true;});
+  render();
+  btn.addEventListener("click",function(){
+    var text=ta.value;
+    function ok(){btn.classList.add("done");btn.textContent="コピーしました";after.classList.add("on");
+      if(window.jobsTemplateCopied) window.jobsTemplateCopied(val("when"));}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,function(){ta.select();document.execCommand("copy");ok();});}
+    else{ta.select();document.execCommand("copy");ok();}
+  });
+})();
 /* sticky CTA after FV */
 (function(){
   var st=document.getElementById("sticky"), fv=document.querySelector(".fv");
   if(!("IntersectionObserver" in window)){st.classList.add("on");return;}
-  new IntersectionObserver(function(e){st.classList.toggle("on",!e[0].isIntersecting);}).observe(fv);
+  var fvIn=true,tplIn=false,tp=document.getElementById("template");
+  function upd(){st.classList.toggle("on",!fvIn&&!tplIn);}
+  new IntersectionObserver(function(e){fvIn=e[0].isIntersecting;upd();}).observe(fv);
+  if(tp) new IntersectionObserver(function(e){tplIn=e[0].isIntersecting;upd();}).observe(tp);
 })();
 </script>
 </body>
