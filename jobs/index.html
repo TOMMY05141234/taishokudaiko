@@ -199,6 +199,15 @@ details .a{padding:0 16px 14px;font-size:15px;color:var(--ink)}
 .qa-card .a{font-size:14.5px;margin-top:4px}
 .authority{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--navy);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px;line-height:1.6}
 .authority .seal{flex:0 0 auto;font-weight:900;color:#fff;background:var(--navy);border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;line-height:1.2}
+.pick3{background:#fff;border:2px solid var(--navy);border-radius:10px;padding:14px 14px 10px;margin:16px 0}
+.pick3 .ttl{font-weight:900;color:var(--navy-dark);margin-bottom:8px}
+.pick3 table{width:100%;border-collapse:collapse;font-size:14px}
+.pick3 th{background:var(--navy);color:#fff;font-size:13px;padding:6px 8px;text-align:left}
+.pick3 td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top;line-height:1.5}
+.pick3 td:last-child{width:38%}
+.pick3 td b{color:var(--navy-dark);display:block;font-size:15.5px}
+.pick3 td small{color:var(--sub);font-size:12px}
+.pick3 .src{margin-top:8px}
 footer{padding:28px 0 90px;font-size:12px;color:var(--sub);line-height:1.8}
 footer ul{padding-left:1.2em}
 
@@ -225,6 +234,17 @@ footer ul{padding-left:1.2em}
     <span class="eyebrow" data-fv="eyebrow">退職代行Jobsを検討中の方へ</span>
     <h1 data-fv="h1">辞めたいのに、<br><em>「辞めます」が言えない。</em></h1>
     <p class="lead" data-fv="lead">その一言も、その後のやりとりも、<b>退職代行Jobsが窓口になって会社に伝えます。</b>あなたが上司と話す場面はありません。</p>
+
+    <div class="pick3" data-only="genre" hidden>
+      <p class="ttl">退職代行を選ぶときの3つの軸</p>
+      <table>
+        <tr><th>比べるポイント</th><th>退職代行Jobs</th></tr>
+        <tr><td>会社に交渉されたとき対応できるか</td><td><b>できる</b><small>労働組合と連携</small></td></tr>
+        <tr><td>表示価格のほかに費用がかかるか</td><td><b>かからない</b><small>追加費用一切なし</small></td></tr>
+        <tr><td>手元にお金がなくても頼めるか</td><td><b>後払いOK</b><small>簡単な審査あり</small></td></tr>
+      </table>
+      <p class="src">「弁護士でも労働組合でもない業者」は法律上、会社との交渉ができません。退職の意思を伝えるだけで済む場合は問題ありませんが、有給や退職日でもめそうな人は交渉できるところを選ぶと安心です。</p>
+    </div>
 
     <div class="facts">
       <p class="ttl">退職代行Jobsなら</p>
@@ -575,11 +595,13 @@ footer ul{padding-left:1.2em}
     now:{eyebrow:"もう出社できないと感じている方へ",h1:"明日から、<br><em>もう会社に行かなくていい。</em>",lead:"<b>退職代行Jobsは24時間受付、最短30分で会社へ連絡。</b>今日から出社しないまま、退職の手続きを進められます。"},
     money:{eyebrow:"退職代行の料金が気になる方へ",h1:"退職代行、<br><em>結局いくらかかる？</em>",lead:"退職代行Jobsは<b>クーポン適用で24,500円、追加費用なし。</b>後払いにも対応しています。総額をこのページで先に確認できます。"},
     career:{eyebrow:"辞めた後の転職が不安な方へ",h1:"辞めたあと、<br><em>ちゃんと次は見つかる？</em>",lead:"退職代行Jobsは<b>辞めたあとの転職まで無料でフォロー。</b>提携する転職支援8社から求人紹介を受けられます。"},
+    genre:{eyebrow:"退職代行を探している方へ",h1:"退職代行は、<br><em>選び方で決まる。</em>",lead:"退職代行の中には、弁護士も労働組合もついておらず、会社に「本人と話したい」と言われると<b>そこで止まってしまう業者</b>もあります。だから、申し込む前に<b>次の3つで比べて選ぶ</b>のがおすすめです。"},
     newgrad:{eyebrow:"入社してすぐ辞めたい方へ",h1:"入社したばかり。<br><em>でも、もう無理かもしれない。</em>",lead:"入社3日以内の退職・入社辞退なら、退職代行Jobsは<b>特別割引で19,800円</b>。会社と話さずに手続きできます。"}
   };
   var s=(new URLSearchParams(location.search).get("s")||"").toLowerCase();
   var v=V[s]; if(!v) return;
   ["eyebrow","h1","lead"].forEach(function(k){var el=document.querySelector('[data-fv="'+k+'"]'); if(el) el.innerHTML=v[k];});
+  document.querySelectorAll('[data-only]').forEach(function(el){ if(el.getAttribute('data-only')===s) el.hidden=false; });
 })();
 /* コピペ用テンプレ */
 (function(){
