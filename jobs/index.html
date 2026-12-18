@@ -208,6 +208,12 @@ details .a{padding:0 16px 14px;font-size:15px;color:var(--ink)}
 .pick3 td b{color:var(--navy-dark);display:block;font-size:15.5px}
 .pick3 td small{color:var(--sub);font-size:12px}
 .pick3 .src{margin-top:8px}
+.reasons{display:grid;gap:10px;margin:14px 0}
+.reason{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.reason .no{flex:0 0 32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.reason .h{font-weight:900;color:var(--navy-dark);font-size:16px;margin-bottom:4px}
+.reason p{font-size:14.5px}
+.reason small{display:block;color:var(--sub);font-size:12px;margin-top:4px}
 footer{padding:28px 0 90px;font-size:12px;color:var(--sub);line-height:1.8}
 footer ul{padding-left:1.2em}
 
@@ -262,6 +268,28 @@ footer ul{padding-left:1.2em}
       <img class="px" src="https://h.accesstrade.net/sp/rr?rk=0100q2uz00p5l0" width="1" height="1" border="0" alt="">
       <img class="px" src="https://h.accesstrade.net/sp/rr?rk=0100q25a00p5l0" width="1" height="1" border="0" alt="">
       <p class="micro">公式サイトにある「限定割引クーポン」をスクショして送ると24,500円になります</p>
+      <a class="tpl-link" href="#template" data-nav="tpl">送る文面に迷ったら：コピペ用の相談文 ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 罪悪感（?s=guilt のときだけ表示） ===== -->
+<section id="guilt" data-only="guilt" hidden>
+  <div class="wrap">
+    <p class="kicker">人手不足・申し訳なさ</p>
+    <h2>「人手不足なのに申し訳ない」と<br>感じる必要はありません。</h2>
+    <p>退職代行を使った人の理由で一番多いのも「退職を言い出しにくかったから」（50%、エン・ジャパン調査）。言い出せないのは、あなただけではありません。そのうえで、罪悪感を持たなくていい理由は3つあります。</p>
+    <div class="reasons">
+      <div class="reason"><span class="no">1</span><div><p class="h">人を確保するのは、会社の仕事です</p><p>欠員の補充や人員の配置を考えるのは会社の役割です。退職代行Jobsの公式Q&amp;Aでも「適正な人材確保は会社の問題であって、従業員は気にする必要はない」とされています。</p></div></div>
+      <div class="reason"><span class="no">2</span><div><p class="h">退職は、法律で認められた権利です</p><p>正社員など期間の定めのない雇用なら、申し入れから2週間で退職できます（民法627条）。会社に「許可」をもらう手続きではありません。<small>※契約社員など期間の定めがある雇用は条件が異なります。</small></p></div></div>
+      <div class="reason"><span class="no">3</span><div><p class="h">引き継ぎは、出社しなくても書面でできます</p><p>Jobsは顧問弁護士監修の業務引継書のテンプレートを無料で用意していて、引き継ぎのための出社も不要です。職場に迷惑をかけないための準備は、ちゃんとできます。</p></div></div>
+    </div>
+    <div class="answer">
+      <p class="ttl">無理を続けるほうが、職場にとっても負担になることも</p>
+      <p>限界のまま働き続けて体調を崩すと、急に休むことになり、かえって職場に大きな穴があきます。<mark>きちんと手続きを踏んで辞めることは、職場への不義理ではありません。</mark>伝えにくい一言は、Jobsが代わりに会社へ伝えます。</p>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://h.accesstrade.net/sp/cc?rk=0100q2uz00p5l0" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" data-cta="guilt">言い出せない一言を代わりに伝えてもらう<span>LINEで24時間受付・相談だけでもOK</span></a>
       <a class="tpl-link" href="#template" data-nav="tpl">送る文面に迷ったら：コピペ用の相談文 ↓</a>
     </div>
   </div>
@@ -596,6 +624,7 @@ footer ul{padding-left:1.2em}
     money:{eyebrow:"退職代行の料金が気になる方へ",h1:"退職代行、<br><em>結局いくらかかる？</em>",lead:"退職代行Jobsは<b>クーポン適用で24,500円、追加費用なし。</b>後払いにも対応しています。総額をこのページで先に確認できます。"},
     career:{eyebrow:"辞めた後の転職が不安な方へ",h1:"辞めたあと、<br><em>ちゃんと次は見つかる？</em>",lead:"退職代行Jobsは<b>辞めたあとの転職まで無料でフォロー。</b>提携する転職支援8社から求人紹介を受けられます。"},
     genre:{eyebrow:"退職代行を探している方へ",h1:"退職代行は、<br><em>選び方で決まる。</em>",lead:"退職代行の中には、弁護士も労働組合もついておらず、会社に「本人と話したい」と言われると<b>そこで止まってしまう業者</b>もあります。だから、申し込む前に<b>次の3つで比べて選ぶ</b>のがおすすめです。"},
+    guilt:{eyebrow:"人手不足で辞めづらい方へ",h1:"人手不足で、<br><em>申し訳なくて言い出せない。</em>",lead:"その気持ちは、あなたが真面目に働いてきた証拠です。でも、<b>退職を言い出せないことに罪悪感を持つ必要はありません。</b>理由は下の3つです。"},
     newgrad:{eyebrow:"入社してすぐ辞めたい方へ",h1:"入社したばかり。<br><em>でも、もう無理かもしれない。</em>",lead:"入社3日以内の退職・入社辞退なら、退職代行Jobsは<b>特別割引で19,800円</b>。会社と話さずに手続きできます。"}
   };
   var s=(new URLSearchParams(location.search).get("s")||"").toLowerCase();
