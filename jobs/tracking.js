@@ -30,7 +30,7 @@
     gtagSafe('event', 'conversion', { send_to: CONVERSION_ID, transaction_id: '' });
     gtagSafe('event', 'affiliate_click', {
       cta_position: position, fv_variant: variant, link_url: link.href, advertiser: 'taishoku_jobs', program: link.href.indexOf('q25a') > -1 ? 'jobs_24000' : 'jobs_24500',
-      seconds_on_page: secs, max_scroll: maxScroll, template_copied: copied ? 'yes' : 'no'
+      seconds_on_page: secs, max_scroll: maxScroll, template_copied: copied ? 'yes' : 'no', eta_retire: (window.jobsEta && window.jobsEta.retire) || 'none'
     });
     // Clarity：CVしたセッションだけを絞り込めるようにする
     if (window.clarity) {

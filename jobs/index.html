@@ -142,6 +142,15 @@ details .a{padding:0 16px 14px;font-size:15px;color:var(--ink)}
 .season{display:flex;align-items:center;gap:10px;background:#fff8d6;border:1px solid #f0dc8a;border-radius:6px;padding:8px 12px;margin:0 0 16px;font-size:13.5px;line-height:1.5;text-decoration:none;color:var(--ink)}
 .season b{color:var(--navy-dark)}
 .season .dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--coral)}
+.season .eta-big{display:block;font-size:15px;font-weight:900;color:var(--navy-dark)}
+.season .eta-big em{font-style:normal;color:var(--coral);font-size:17px}
+.season small{display:block;font-size:12px;color:var(--sub)}
+.cta .eta{font-size:13px;font-weight:700;color:var(--navy-dark);margin-top:8px}
+.cta .eta em{font-style:normal;color:var(--coral)}
+.final .cta .eta{color:#fff}
+.final .cta .eta em{color:#ffe28a}
+#yearend p#raceDiff{font-size:15px;font-weight:900;color:var(--coral);margin:-4px 0 10px}
+.race .diff{font-size:14px;font-weight:900;color:var(--coral);margin:-4px 0 10px}
 .season .go{margin-left:auto;font-size:12px;color:var(--navy);font-weight:700;white-space:nowrap}
 .tl{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:18px 16px;margin:16px 0}
 .tl .row{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line)}
@@ -236,7 +245,7 @@ footer ul{padding-left:1.2em}
 <!-- ===== FV（?s= で見出しを差し替え） ===== -->
 <section class="fv" style="padding-top:36px">
   <div class="wrap">
-    <a class="season" href="#yearend" data-nav="season"><span class="dot"></span><span><b>年末年始も24時間受付中。</b>年内に会社へ連絡できれば、退職日は1月上旬になります</span><span class="go">理由 ↓</span></a>
+    <a class="season" href="#yearend" data-nav="season"><span class="dot"></span><span id="etaBanner"><b>年末年始も24時間受付中。</b>年内に会社へ連絡できれば、退職日は1月上旬になります</span><span class="go">流れ ↓</span></a>
     <span class="eyebrow" data-fv="eyebrow">退職代行Jobsを検討中の方へ</span>
     <h1 data-fv="h1">辞めたいのに、<br><em>「辞めます」が言えない。</em></h1>
     <p class="lead" data-fv="lead">その一言も、その後のやりとりも、<b>退職代行Jobsが窓口になって会社に伝えます。</b>あなたが上司と話す場面はありません。</p>
@@ -492,8 +501,9 @@ footer ul{padding-left:1.2em}
       <div class="row"><div class="when">交渉が<br>必要なら</div><div class="what"><b>労働組合での交渉（目安2ヶ月）</b><small>有給を認めないなど交渉が必要な場合、組合加入は交渉期間の目安として一律2ヶ月とされています（公式サイト記載）。</small></div></div>
     </div>
 
-    <h3>年内に連絡するか、年明けにするか</h3>
-    <div class="race">
+    <h3 id="raceTtl">年内に連絡するか、年明けにするか</h3>
+    <p class="diff" id="raceDiff" hidden></p>
+    <div class="race" id="race">
       <div class="col win">
         <p class="h">年内に連絡（例：12月25日）</p>
         <ol>
@@ -511,7 +521,7 @@ footer ul{padding-left:1.2em}
         </ol>
       </div>
     </div>
-    <p class="note">※日付は、期間の定めのない雇用で、連絡した日の翌日から2週間とした場合の目安です。会社の休業日や就業規則、有給の残り日数によって変わります。</p>
+    <p class="note" id="raceNote">※日付は、期間の定めのない雇用で、連絡した日の翌日から2週間とした場合の目安です。会社の休業日や就業規則、有給の残り日数によって変わります。</p>
 
     <p style="margin-top:14px">年内に連絡すると、2週間のうち年末年始の休みが重なるので、<mark>使う有給が少なくても、年明けに一度も出社しないまま退職日を迎えやすくなります。</mark>さらに1〜2月は、4月入社を目指して転職活動を始める人が増え、企業の採用意欲も高い時期です（doda転職求人倍率レポート）。年明けから次の仕事を探すなら、年内に退職の段取りをつけておくと動きやすくなります。</p>
 
@@ -631,6 +641,54 @@ footer ul{padding-left:1.2em}
   var v=V[s]; if(!v) return;
   ["eyebrow","h1","lead"].forEach(function(k){var el=document.querySelector('[data-fv="'+k+'"]'); if(el) el.innerHTML=v[k];});
   document.querySelectorAll('[data-only]').forEach(function(el){ if(el.getAttribute('data-only')===s) el.hidden=false; });
+})();
+/* ===== 今日申し込むと退職日はいつか（日本時間で毎日自動計算） ===== */
+(function(){
+  // 祝日（2027年）。年末年始12/29〜1/3は会社・官公庁の休みとして別に扱う
+  var HOL={"2027-01-01":1,"2027-01-11":1,"2027-02-11":1,"2027-02-23":1,"2027-03-22":1,"2027-04-29":1,"2027-05-03":1,"2027-05-04":1,"2027-05-05":1,"2027-07-19":1,"2027-08-11":1,"2027-09-20":1,"2027-09-23":1,"2027-10-11":1,"2027-11-03":1,"2027-11-23":1};
+  var CUTOFF=18; // この時刻（日本時間）以降の申し込みは、会社への連絡を翌営業日として計算
+  var W="日月火水木金土";
+  function jstNow(){var d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()+540)*60000);}
+  function day(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+  function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+  function key(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+  function off(d){var m=d.getMonth()+1,t=d.getDate(),w=d.getDay();return w===0||w===6||!!HOL[key(d)]||(m===12&&t>=29)||(m===1&&t<=3);}
+  function nextBiz(d){while(off(d))d=add(d,1);return d;}
+  function f(d){return (d.getMonth()+1)+"月"+d.getDate()+"日（"+W[d.getDay()]+"）";}
+  function fs(d){return (d.getMonth()+1)+"/"+d.getDate();}
+  // 申し込み日 → 会社への連絡日・退職日（連絡日の翌日から数えて14日目＝民法627条）
+  function plan(apply,afterCut){
+    var n=nextBiz(afterCut?add(apply,1):apply);
+    var r=add(n,14),offs=0; for(var i=1;i<=14;i++) if(off(add(n,i))) offs++;
+    return {apply:apply,notice:n,retire:r,offs:offs,work:14-offs,docA:add(r,10),docB:add(r,14),same:+n===+apply};
+  }
+  var now=jstNow(), today=day(now), late=now.getHours()>=CUTOFF;
+  var A=plan(today,late), B=plan(add(today,7),false);
+  window.jobsEta={notice:key(A.notice),retire:key(A.retire)};
+  var noticeTxt=A.same?"今日中に会社へ連絡":"会社への連絡は"+(off(today)?"休み明けの":"翌営業日の")+f(A.notice);
+  var bn=document.getElementById("etaBanner");
+  if(bn) bn.innerHTML='<span class="eta-big">今日 '+f(today)+'に申し込むと、退職日は最短<em>'+f(A.retire)+'</em></span><small>'+noticeTxt+'。24時間受付・相談だけなら無料</small>';
+  document.querySelectorAll(".cta").forEach(function(c){
+    var b=c.querySelector("a.btn"); if(!b) return;
+    var p=document.createElement("p"); p.className="eta";
+    p.innerHTML='今日申し込むと、退職日は最短<em>'+f(A.retire)+'</em>';
+    b.insertAdjacentElement("afterend",p);
+  });
+  var race=document.getElementById("race");
+  if(race){
+    document.getElementById("raceTtl").textContent="今日申し込むか、1週間後にするか";
+    var col=function(t,P,win){
+      return '<div class="col'+(win?' win':'')+'"><p class="h">'+t+'<br><small style="font-weight:500">会社への連絡 '+fs(P.notice)+'</small></p><ol>'+
+        '<li><b>'+f(P.retire)+'に退職</b>連絡の翌日から2週間</li>'+
+        '<li><b>2週間のうち休みが'+P.offs+'日</b>有給や欠勤で埋めるのは'+P.work+'日。出社はしなくてOK</li>'+
+        '<li><b>'+fs(P.docA)+'〜'+fs(P.docB)+'ごろ書類</b>離職票などが届く目安</li></ol></div>';
+    };
+    race.innerHTML=col("今日 "+fs(today)+" に申込",A,true)+col("1週間後 "+fs(B.apply)+" に申込",B,false);
+    var gap=Math.round((B.retire-A.retire)/864e5), d=document.getElementById("raceDiff");
+    if(gap>0){d.textContent="1週間待つと、退職日は"+gap+"日遅くなります。";d.hidden=false;}
+    document.getElementById("raceNote").textContent="※"+f(today)+"時点で、日本時間をもとに自動で計算した目安です。正社員など期間の定めのない雇用で、会社へ連絡した日の翌日から2週間を退職日としています。"+CUTOFF+"時以降や土日祝・年末年始（12/29〜1/3）の申し込みは、翌営業日に会社へ連絡する前提です。有給の残り日数、会社の休業日や就業規則、契約社員などの雇用形態によって変わります。";
+  }
+  if(window.clarity) window.clarity("set","eta_retire",key(A.retire));
 })();
 /* コピペ用テンプレ */
 (function(){
