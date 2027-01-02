@@ -1,0 +1,3 @@
+# 記事の原稿。検索に出さない
+/_media/*
+  X-Robots-Tag: noindex

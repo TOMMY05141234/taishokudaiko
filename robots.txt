@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /_media/
+Allow: /
+
+Sitemap: https://taishokudaiko.mikeikendojo.com/sitemap.xml

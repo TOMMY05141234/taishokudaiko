@@ -1,0 +1,86 @@
+{
+ "base": "https://taishokudaiko.mikeikendojo.com",
+ "home": "/",
+ "home_page": "index.html",
+ "name": "退職まえノート",
+ "tag": "辞め方で迷ったときの判断メモ",
+ "sep": "｜",
+ "lang": "ja",
+ "dir": "articles",
+ "src": "articles",
+ "css": [
+  "/jobs/kit.css",
+  "/jobs/media.css"
+ ],
+ "html_attr": " data-lp=\"articles\"",
+ "head": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-5M4MMZRL4E\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-5M4MMZRL4E');gtag('config','AW-18146496318');</script><script src=\"/jobs/tracking.js\" defer></script>",
+ "about": "退職の法律、退職代行の選び方、辞めたあとの手続きを、雇用形態と状況ごとにまとめる日本語のメディア。",
+ "list_title": "辞め方の読みもの",
+ "list_desc": "雇用形態、会社の反応、辞めたあとの手続き。退職で迷ったときの判断材料をまとめた記事の一覧です。",
+ "list_lead": "契約の形と会社の反応で、取れる手は変わります。いまの状況に近い記事から読んでください。",
+ "cats": [
+  {
+   "id": "type",
+   "nav": "雇用形態",
+   "title": "雇用形態べつの辞め方",
+   "lead": "正社員、契約社員、派遣、パート。法律の決まりが違います。"
+  },
+  {
+   "id": "trouble",
+   "nav": "会社ともめたとき",
+   "title": "会社ともめそうなとき",
+   "lead": "引き止め、損害賠償、有給の拒否。言われたときの返し方です。"
+  },
+  {
+   "id": "choose",
+   "nav": "代行の選び方",
+   "title": "退職代行の選び方",
+   "lead": "民間、労働組合、弁護士。頼めることの違いから選びます。"
+  },
+  {
+   "id": "after",
+   "nav": "辞めたあと",
+   "title": "辞めたあとの手続き",
+   "lead": "離職票、健康保険、失業給付。順番を間違えないための記事です。"
+  }
+ ],
+ "offers": {
+  "jobs": {
+   "ad": true,
+   "url": "https://h.accesstrade.net/sp/cc?rk=0100q2uz00p4yb",
+   "attr": "rel=\"nofollow sponsored\" referrerpolicy=\"no-referrer-when-downgrade\"",
+   "pixel": "<img class=\"px\" src=\"https://h.accesstrade.net/sp/rr?rk=0100q2uz00p4yb\" width=\"1\" height=\"1\" alt=\"\">"
+  }
+ },
+ "footer_nav": [
+  [
+   "/",
+   "退職代行の比較"
+  ],
+  [
+   "/jobs/",
+   "退職代行Jobsの流れ"
+  ],
+  [
+   "/articles/",
+   "記事一覧"
+  ]
+ ],
+ "writer": "退職まえノート編集部。お問い合わせは、X <a href=\"https://x.com/Nextbook121145\" target=\"_blank\" rel=\"noopener\">@Nextbook121145</a> のDMへ。",
+ "ad_note": "このサイトは広告を含み、申し込みに応じて報酬を受け取る場合があります。料金や条件は変わるので、申し込む前に公式サイトで確かめてください。法律の記事は一般的な説明です。個別の判断は、労働局の総合労働相談コーナーや弁護士に確かめてください。",
+ "credit": "イラスト：ソコスト",
+ "ng_words": [
+  "近年注目",
+  "お悩みではありませんか",
+  "圧倒的",
+  "課題解決",
+  "このように",
+  "することが可能です",
+  "必ず当たる",
+  "絶対に当たる"
+ ],
+ "pages": [
+  "/",
+  "/jobs/"
+ ]
+}
