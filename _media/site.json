@@ -13,7 +13,7 @@
   "/jobs/media.css"
  ],
  "html_attr": " data-lp=\"articles\"",
- "head": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-5M4MMZRL4E\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-5M4MMZRL4E');gtag('config','AW-18146496318');</script><script src=\"/jobs/tracking.js\" defer></script>",
+ "head": "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-5M4MMZRL4E\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-5M4MMZRL4E',{genre:'退職代行',page_type:'__PT__'});gtag('config','AW-18146496318');</script><script src=\"/jobs/tracking.js\" defer></script>",
  "about": "退職の法律、退職代行の選び方、辞めたあとの手続きを、雇用形態と状況ごとにまとめる日本語のメディア。",
  "list_title": "辞め方の読みもの",
  "list_desc": "雇用形態、会社の反応、辞めたあとの手続き。退職で迷ったときの判断材料をまとめた記事の一覧です。",

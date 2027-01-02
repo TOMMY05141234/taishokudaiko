@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""記事メディアの生成。fortune / taishokudaiko / pharma / fudosan で同じファイルを使う（直すときは4つとも同じ内容にする）。
+"""記事メディアの生成。fortune / taishokudaiko / pharma / fudosan / aga で同じファイルを使う（直すときは5つとも同じ内容にする）。
 
   python3 _media/build.py        記事、記事一覧、トップの新着、sitemap.xml、robots.txt、llms.txt を作り直す
 
@@ -30,11 +30,12 @@ def button(S, k, label, small='', cls='btn', pos=''):
 
 
 def head(S, title, desc, url, ld=None, home=False):
+    meta = S['head'].replace('__PT__', 'list' if home else 'article')  # GA4の「ページの種類」
     css = ''.join(f'<link rel="stylesheet" href="{c}">' for c in S['css'])
     j = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ''
     og = f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="{"website" if home else "article"}"><meta property="og:url" content="{url}">'
     return (f'<!DOCTYPE html>\n<html lang="{S["lang"]}"{S.get("html_attr", "")}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">{og}{css}{S["head"]}{j}</head>')
+            f'<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">{og}{css}{meta}{j}</head>')
 
 
 def topbar(S):
